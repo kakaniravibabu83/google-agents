@@ -67,6 +67,7 @@ Subject: Great service, but one question
 Body: Thanks for the help. Can you send the recon report for March?
 -> queryType: Query, requestType: Recons
 """
+
 config = types.GenerateContentConfig(
     system_instruction=SYSTEM_PROMPT,
     response_mime_type="application/json",
