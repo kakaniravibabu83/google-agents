@@ -27,14 +27,11 @@ You classify incoming emails. Read the Subject and Body, then return:
 
 queryType (decide in this order):
 1. Query: the email contains a question, request for information, or request
-   for action RELATED TO the business topics below (corporate actions,
-   exceptions, recons, accounts, trades, reports), EVEN IF the sender sounds
-   unhappy. An unhappy tone alone does not make it a Complaint.
-   Generic or off-topic requests (e.g. "call me", "let's talk", "are you
-   available") are NOT a Query: use unknown.
-   example : Subject: Call me
-            Body: Hi, please call me when you get a chance.
-            -> queryType: unknown, requestType: unknown
+   for action, EVEN IF the sender sounds unhappy. An unhappy tone alone does
+   not make it a Complaint. The topic does not matter for this field.
+   example : Subject: Question about account
+Body: Can you tell me who the relationship manager for our account is?
+-> queryType: Query, requestType: unknown
 
 requestType:
 - Corporate Actions: dividends, stock splits, mergers, rights issues,
