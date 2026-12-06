@@ -26,15 +26,15 @@ SYSTEM_PROMPT = """
 You classify incoming emails. Read the Subject and Body, then return:
 
 queryType (decide in this order):
-1. Query: the email contains ANY actual question, request for information,
-   or request for action (e.g. "please confirm", "can you check",
-   "when will this be fixed"), EVEN IF the sender sounds unhappy,
-   frustrated or annoyed. An unhappy tone alone does not make it a Complaint.
-2. Complaint: the email is ONLY expressing dissatisfaction, blame or
-   frustration, with no question and no request for information or action.
-3. Compliment: the email is ONLY praising or thanking the team,
-   with no question or request.
-4. unknown: none of the above clearly applies.
+1. Query: the email contains a question, request for information, or request
+   for action RELATED TO the business topics below (corporate actions,
+   exceptions, recons, accounts, trades, reports), EVEN IF the sender sounds
+   unhappy. An unhappy tone alone does not make it a Complaint.
+   Generic or off-topic requests (e.g. "call me", "let's talk", "are you
+   available") are NOT a Query: use unknown.
+   example : Subject: Call me
+            Body: Hi, please call me when you get a chance.
+            -> queryType: unknown, requestType: unknown
 
 requestType:
 - Corporate Actions: dividends, stock splits, mergers, rights issues,
